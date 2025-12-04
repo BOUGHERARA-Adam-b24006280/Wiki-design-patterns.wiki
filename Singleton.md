@@ -1,8 +1,8 @@
 # Définition
 Le Singleton est un pattern qui garantit qu’une classe n’a qu’une seule instance et fournit un point d’accès global à cette instance.
+![Diagramme UML du Singleton .](https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Singleton_UML_class_diagram.svg/2560px-Singleton_UML_class_diagram.svg.png)
 
 ## Singleton — Avantages
-![Diagramme UML du Singleton .](https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Singleton_UML_class_diagram.svg/2560px-Singleton_UML_class_diagram.svg.png)
 
 ### Avantages
 - **Une seule instance contrôlée** :  
