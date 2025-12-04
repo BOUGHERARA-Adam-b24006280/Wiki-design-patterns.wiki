@@ -1,1 +1,1 @@
-Welcome to the Wiki-design-patterns wiki!
+# Singleton — Avantages
