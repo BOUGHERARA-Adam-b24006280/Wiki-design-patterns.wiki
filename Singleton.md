@@ -1,3 +1,6 @@
+### Définition
+Le Singleton est un pattern qui garantit qu’une classe n’a qu’une seule instance et fournit un point d’accès global à cette instance.
+
 # Singleton — Avantages
 
 ## Avantages
@@ -42,5 +45,59 @@ public class Main {
     public static void main(String[] args) {
         Singleton singleton = Singleton.getInstance();
         singleton.afficherMessage();
+    }
+}
+
+# Singleton — Inconvénient
+
+## Inconvénients
+
+- **Difficile à tester** :  
+  L’instance statique persiste entre différents tests, ce qui peut créer des effets de bord. Par exemple, si un test modifie l’état de l’instance, les tests suivants peuvent échouer à cause de cette modification.  
+  Cela rend les tests unitaires moins indépendants.
+
+- **Dépendance globale** :  
+  Les classes qui utilisent le Singleton deviennent fortement couplées à celui-ci. Cela rend le code moins flexible et plus difficile à modifier ou à remplacer.
+
+- **Problèmes en multithreading** :  
+  Si plusieurs threads appellent getInstance() en même temps, plusieurs instances peuvent être créées si le Singleton n’est pas correctement synchronisé.
+
+- **Peut masquer une mauvaise conception** :  
+  Abuser du Singleton peut conduire à un code rigide et moins modulaire, car beaucoup de fonctionnalités se concentrent dans une seule classe.
+
+### Exemple en Java montrant le problème pour les tests
+
+```java
+public class Singleton {
+    private static Singleton instance;
+    private int compteur = 0;
+
+    private Singleton() {}
+
+    public static Singleton getInstance() {
+        if (instance == null) {
+            instance = new Singleton();
+        }
+        return instance;
+    }
+
+    public void incrementer() {
+        compteur++;
+    }
+
+    public int getCompteur() {
+        return compteur;
+    }
+}
+
+// Simulation de tests
+public class TestSingleton {
+    public static void main(String[] args) {
+        Singleton s1 = Singleton.getInstance();
+        s1.incrementer();
+        System.out.println("Test 1 : " + s1.getCompteur()); // affiche 1
+
+        Singleton s2 = Singleton.getInstance();
+        System.out.println("Test 2 : " + s2.getCompteur()); // affiche encore 1, l'état persiste !
     }
 }
