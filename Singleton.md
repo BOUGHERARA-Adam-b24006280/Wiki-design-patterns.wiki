@@ -47,7 +47,7 @@ public class Main {
         singleton.afficherMessage();
     }
 }
-
+```
 # Singleton — Inconvénient
 
 ## Inconvénients
@@ -101,3 +101,4 @@ public class TestSingleton {
         System.out.println("Test 2 : " + s2.getCompteur()); // affiche encore 1, l'état persiste !
     }
 }
+```
