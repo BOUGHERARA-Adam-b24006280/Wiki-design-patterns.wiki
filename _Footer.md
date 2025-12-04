@@ -1,0 +1,1 @@
+# Singleton — Avantages et Inconvénients
