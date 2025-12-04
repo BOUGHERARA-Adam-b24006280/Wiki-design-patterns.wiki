@@ -1,9 +1,9 @@
-### Définition
+# Définition
 Le Singleton est un pattern qui garantit qu’une classe n’a qu’une seule instance et fournit un point d’accès global à cette instance.
 
-# Singleton — Avantages
+## Singleton — Avantages
 
-## Avantages
+### Avantages
 - **Une seule instance contrôlée** :  
   Garantit qu’une classe n’a qu’une instance unique, évitant les incohérences et les doublons dans les données partagées.  
   Exemple : une configuration globale ne peut pas être modifiée par deux instances différentes en même temps.
@@ -16,6 +16,12 @@ Le Singleton est un pattern qui garantit qu’une classe n’a qu’une seule in
 
 - **Centralisation du contrôle** :  
   Toutes les informations et comportements partagés sont regroupés dans un seul objet, ce qui rend le code plus cohérent et plus facile à maintenir.
+
+- **Simplifie le partage de données** :
+  Toutes les classes utilisent la même instance, donc il n’y a pas besoin de passer l’objet partout.
+
+- **Assure la cohérence des ressources** :
+  Par exemple, une seule connexion à une base de données évite des conflits ou des ouvertures multiples.
 
 ### Exemple en Java
 ```java
@@ -48,9 +54,9 @@ public class Main {
     }
 }
 ```
-# Singleton — Inconvénient
+## Singleton — Inconvénient
 
-## Inconvénients
+### Inconvénients
 
 - **Difficile à tester** :  
   L’instance statique persiste entre différents tests, ce qui peut créer des effets de bord. Par exemple, si un test modifie l’état de l’instance, les tests suivants peuvent échouer à cause de cette modification.  
@@ -64,6 +70,12 @@ public class Main {
 
 - **Peut masquer une mauvaise conception** :  
   Abuser du Singleton peut conduire à un code rigide et moins modulaire, car beaucoup de fonctionnalités se concentrent dans une seule classe.
+
+- **Risque de contention** :
+  Dans les applications multithread, si l’instance est utilisée par plusieurs threads, il faut ajouter de la synchronisation, ce qui peut ralentir le programme.
+
+- **Difficulté à évoluer** :
+  Si plus tard tu veux plusieurs instances ou des variantes, le code Singleton doit être refactorisé.
 
 ### Exemple en Java montrant le problème pour les tests
 
