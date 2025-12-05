@@ -1,6 +1,4 @@
-# Le deisgn pattern de Visiteur en Java
-
-![Diagramme UML du Visiteur](https://upload.wikimedia.org/wikipedia/commons/e/e2/Visitor_pattern_uml.svg)
+# Le deisgn pattern de Visiteur
 
 Le Patron de Conception Visiteur (ou *Visitor Pattern* en anglais) est un motif de conception comportemental fondamental en génie logiciel orienté objet. Il permet de séparer un algorithme de la structure de données sur laquelle il opère. L'objectif premier de ce modèle est de permettre l'ajout de nouvelles opérations à une hiérarchie de classes existante sans avoir à modifier ces classes, respectant ainsi le **Principe Ouvert/Fermé** (Open/Closed Principle) de l'ingénierie logicielle.
 
