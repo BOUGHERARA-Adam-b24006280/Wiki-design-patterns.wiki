@@ -1,6 +1,6 @@
 # Le deisgn pattern de Visiteur en Java
 
-![Diagramme UML du Visiteur](https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Visitor_design_pattern.svg/2560px-Visitor_design_pattern.svg.png)
+![Diagramme UML du Visiteur](https://upload.wikimedia.org/wikipedia/commons/e/e2/Visitor_pattern_uml.svg)
 
 ## Résumé Technique (Infobox)
 
