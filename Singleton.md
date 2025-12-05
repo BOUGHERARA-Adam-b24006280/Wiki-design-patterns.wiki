@@ -231,7 +231,14 @@ public class BillPughSingleton {
 
 Dans son livre *Effective Java*, Joshua Bloch préconise l'utilisation d'un type enum à un seul élément.
 
-[Code : `EnumSingleton` (Déclaration)]
+```java
+public enum EnumSingleton {
+INSTANCE;
+// Méthodes métier
+  public void operation() {
+    System.out.println("Opération Singleton");
+  }
+}
 
 **Avantages Uniques :**
 * **Sérialisation Native :** Java garantit intrinsèquement que les constantes d'enum ne sont jamais dupliquées lors de la désérialisation, un problème complexe à résoudre avec les classes classiques.[18]
@@ -250,12 +257,22 @@ Un Singleton mal protégé peut voir son unicité brisée par des fonctionnalit�
 
 La réflexion (`java.lang.reflect`) permet d'accéder aux membres privés d'une classe. Un attaquant peut rendre le constructeur privé accessible et créer de nouvelles instances.
 
-[Code : `Constructor.setAccessible(true)` (Attaque par Réflexion)]
+```java
+Constructor constructor = Singleton.class.getDeclaredConstructor();
+constructor.setAccessible(true); // Violation de l'encapsulation
+Singleton instance2 = constructor.newInstance();
+```
 
 **Défense :**
 Dans le constructeur privé, on peut ajouter une vérification pour lancer une exception si l'instance existe déjà.
 
-[Code : `Singleton()` (Défense dans le constructeur)]
+```java
+private Singleton() {
+    if (instance != null) {
+        throw new RuntimeException("Instanciation interdite via réflexion!");
+    }
+}
+```
 
 *Note : L'implémentation Enum est immunisée nativement contre cette attaque.*[21]
 
@@ -266,7 +283,11 @@ Si un Singleton implémente `Serializable` pour être sauvegardé sur disque ou 
 **Défense : La méthode `readResolve()`**
 Il faut implémenter la méthode spéciale `readResolve()`. La JVM appelle cette méthode juste après la désérialisation. L'objet qu'elle retourne remplace l'objet désérialisé (qui est alors garbage collecté).
 
-[Code : `readResolve()` (Défense contre Sérialisation)]
+```java
+protected Object readResolve() {
+    return getInstance(); // Retourne l'instance unique existante
+}
+```
 
 De plus, tous les champs d'instance doivent être déclarés `transient` pour éviter qu'un flux de données malveillant ne capture une référence à l'objet désérialisé avant l'appel à `readResolve`.[23]
 
@@ -292,7 +313,13 @@ Le JDK utilise abondamment le Singleton pour les points d'entrée système.
 
 C'est l'exemple canonique de l'implémentation Eager. Chaque application Java possède une instance unique de la classe `Runtime` qui permet l'interface avec l'environnement d'exécution (mémoire, GC, arrêt de la JVM).
 
-[Code : `Runtime.getRuntime()` (Implémentation Eager)]
+```java
+public class Runtime {
+    private static final Runtime currentRuntime = new Runtime();
+    public static Runtime getRuntime() { return currentRuntime; }
+    private Runtime() {}
+}
+```
 
 L'initialisation immédiate est justifiée car l'objet est essentiel dès le lancement.[4]
 
@@ -323,11 +350,26 @@ L'industrie a migré vers l'Inversion de Contrôle (IoC). Au lieu qu'un objet ai
 
 **Approche Singleton GoF (Couplage Fort) :**
 
-[Code : `Logger.getInstance()` (Couplage Fort)]
+```java
+class Service {
+    void traiter() {
+        Logger.getInstance().log("Traitement"); // Dépendance cachée et dure
+    }
+}
+```
 
 **Approche Injection de Dépendances (Couplage Faible) :**
 
-[Code : `Service(Logger logger)` (Injection explicite)]
+```java
+class Service {
+    private final Logger logger;
+    // Injection explicite via constructeur
+    Service(Logger logger) { this.logger = logger; }
+    void traiter() {
+        logger.log("Traitement");
+    }
+}
+```
 
 Dans l'approche moderne, la classe Logger n'a plus besoin d'être un Singleton technique (pas de `static instance`). C'est le Conteneur IoC (Spring Context) qui est configuré pour ne créer qu'une seule instance de Logger et la distribuer partout. On parle alors de **Singleton Scope** (portée) et non de Singleton Pattern. C'est architecturalement supérieur car cela permet de remplacer le Logger par un MockLogger dans les tests unitaires sans changer le code du Service.[32]
 
