@@ -239,6 +239,7 @@ INSTANCE;
     System.out.println("Opération Singleton");
   }
 }
+```
 
 **Avantages Uniques :**
 * **Sérialisation Native :** Java garantit intrinsèquement que les constantes d'enum ne sont jamais dupliquées lors de la désérialisation, un problème complexe à résoudre avec les classes classiques.[18]
