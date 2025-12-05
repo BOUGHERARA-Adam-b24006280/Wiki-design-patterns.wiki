@@ -111,7 +111,8 @@ public class NaiveSingleton {
         }
         return instance;
     }
-}```
+}
+```
 
 **Avantages :** Initialisation paresseuse (Lazy Loading). L'objet n'est créé que si nécessaire, économisant la mémoire et le temps de démarrage.[1]
 
