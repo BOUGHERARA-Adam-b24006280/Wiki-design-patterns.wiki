@@ -1,5 +1,8 @@
 # Le Patron de Conception Singleton en Java
 
+[cite_start]Le **Singleton** est un patron de conception (design pattern) de création qui garantit qu’une classe n’a qu’une seule instance et fournit un point d’accès global à cette instance[cite: 59].
+
+
 ## Résumé Technique (Infobox)
 
 | Caractéristique | Description |
