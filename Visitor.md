@@ -59,8 +59,21 @@ La clé du Visiteur réside dans une technique appelée le **Double Dispatch** (
 | **ConcreteElement** | Implémente la méthode `accept(Visitor v)` en appelant `v.visit(this)`. | `class Circle`, `class Square` |
 
 ---
+## Synthèse Avantages et Inconvénients du Patron Visiteur
 
+---
+
+| Caractéristique | Avantages (Forces) | Défauts (Faiblesses) |
+| :--- | :--- | :--- |
+| **Séparation de l'Algorithme** | ✅ **OCP (Opérations)** : Facilite l'ajout de **nouvelles opérations** (Nouveaux Visiteurs) sans modifier les classes d'Éléments existantes. | ❌ **OCP (Types)** : Toute ajout d'une **nouvelle classe d'Élément** force la modification de l'interface `Visitor` et de *tous* les Visiteurs existants (rupture du code). |
+| **Couplage et Encapsulation** | ✅ Regroupe les algorithmes : La logique métier est centralisée dans le Visiteur, plutôt que dispersée dans de multiples classes d'Éléments. | ❌ **Couplage Fort** : Crée un couplage cyclique entre l'interface `Visitor` et les classes `Element`. |
+| **Polymorphisme** | ✅ Permet le **Double Dispatch** : Simule un polymorphisme basé sur deux types, crucial pour des structures hétérogènes. | ❌ **Violation d'Encapsulation** : Les Visiteurs ont souvent besoin d'accéder à l'état interne des Éléments, forçant l'exposition de méthodes d'accès (getters) qui auraient pu rester privées. |
+| **Structure du Code** | ✅ **Sûreté du Typage** : Le compilateur assure que chaque type d'Élément a une méthode `visit` correspondante. | ❌ **Code Verbeux** : Nécessite beaucoup de code standard ("boilerplate") : la méthode `accept()` dans chaque Élément, et une méthode `visit()` pour chaque Élément dans le Visiteur. |
+| **Alternatives Modernes** | 💡 Approche encore **valide** pour les APIs publiques et les structures de données stables (ex: Compilateurs). | 🎯 **Pattern Matching** (Java 17+) est souvent une meilleure alternative pour le code interne, car il gère l'exhaustivité sans la verbosité du Double Dispatch. |
+
+---
 ## 4. Catalogue des Implémentations en Java
+
 
 ### 4.1 Implémentation Classique (GoF)
 
