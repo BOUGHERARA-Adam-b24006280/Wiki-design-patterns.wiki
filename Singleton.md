@@ -216,7 +216,8 @@ public class BillPughSingleton {
     public static BillPughSingleton getInstance() {
         return SingletonHelper.INSTANCE;
     }
-}```
+} 
+```
 
 
 **Mécanisme :** Quand la classe BillPughSingleton est chargée, la classe interne SingletonHelper ne l'est pas. Elle n'est chargée que lors de l'appel effectif à `getInstance()`.
