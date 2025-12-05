@@ -58,13 +58,6 @@ La clé du Visiteur réside dans une technique appelée le **Double Dispatch** (
 | **Element** | Interface déclarant la méthode d'acceptation du visiteur. | `interface Shape` |
 | **ConcreteElement** | Implémente la méthode `accept(Visitor v)` en appelant `v.visit(this)`. | `class Circle`, `class Square` |
 
-### 3.2 Le Double Dispatch
-
-Java est naturellement à **Single Dispatch** (le choix de la méthode dépend du type dynamique de l'objet receveur). Le Visiteur l'émule comme suit :
-
-1.  **Premier Dispatch (polymorphisme de l'Élément) :** Le client appelle `element.accept(visitor)`. Le type réel de l'élément (ex: `Circle`) est résolu.
-2.  **Deuxième Dispatch (polymorphisme du Visiteur) :** Dans la classe `Circle`, la méthode `accept` appelle **`visitor.visit(this)`**. Puisque `this` est un `Circle` connu localement, le compilateur lie cet appel à la surcharge `visit(Circle c)` du Visiteur.
-
 ---
 
 ## 4. Catalogue des Implémentations en Java
